@@ -1839,6 +1839,27 @@ window.RESEARCH_DETAILS = {
           "已生成两套可对照的锂含量预测与 IDW 栅格，整理各组空间留出样点预测表、误差汇总和模型运行记录。",
           "The experiments produced two sets of lithium prediction and IDW grids, along with spatial holdout predictions, error summaries and model run records."
         ]
+      },
+      {
+        "title": [
+          "509 矿区锂矿体三维地质建模 · Aspen SKUA",
+          "3D lithium orebody modeling at 509 · Aspen SKUA"
+        ],
+        "description": [
+          "用 Aspen SKUA 建立锂矿体三维模型。图中将地下矿体壳面和钻孔轨迹与地表岩性并置，并对照 240 m IDW 基线和采用地面距离模型的 60 m GF-5 锂预测。",
+          "I used Aspen SKUA to model the lithium orebodies in 3D. The figure shows interpreted orebody shells and drillhole traces beneath mapped surface geology, alongside the 240 m IDW baseline and a 60 m GF-5 lithium prediction from a ground-distance model variant."
+        ],
+        "wideMedia": true,
+        "media": [
+          {
+            "type": "image",
+            "src": "assets/geochemical-downscaling/li-509-geology-orebody-3d.png",
+            "title": [
+              "509 矿区地表锂预测与地下矿体三维对照",
+              "Surface lithium predictions and subsurface orebody geometry at 509"
+            ]
+          }
+        ]
       }
     ]
   },

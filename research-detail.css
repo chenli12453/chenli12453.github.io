@@ -121,6 +121,7 @@
 .workflow-steps h3 { margin: 0 0 4px; color: var(--ink); font-size: 1.02rem; line-height: 1.4; }
 .workflow-steps p { margin: 0; }
 .workflow-figure { margin-top: 6px; }
+.detail-section > .workflow-figure { margin-bottom: 12px; }
 .workflow-figure summary { width: fit-content; padding-block: 4px; color: #235f72; font-size: .88rem; font-weight: 650; }
 .workflow-figure .media-item { margin-top: 6px; }
 .research-sequence { margin-top: 10px; border: 1px solid #d2e2de; border-radius: 9px; background: #f5f8f4; padding: 9px; }

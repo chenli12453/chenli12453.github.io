@@ -29,10 +29,10 @@ window.RESUME = {
         ["新疆大红柳滩稀有金属锂光谱特征分析", "Spectral characteristics of lithium-bearing pegmatites in Dahongliutan, Xinjiang"],
         ["稀有金属含矿伟晶岩识别技术研究", "Identification of rare-metal-bearing pegmatites"],
         ["509 矿区伟晶岩脉智能识别与含矿性评价", "Pegmatite dike mapping and mineralisation assessment at the 509 mining area"],
-        ["地球化学降尺度", "Geochemical downscaling"],
         ["地质约束成矿预测", "Geology-constrained prospectivity mapping"],
         ["地质路线解析与岩性制图", "Geological traverse parsing and lithology mapping"],
         ["薄片矿物自动分割方法", "Automated mineral segmentation in thin sections"],
+        ["地球化学降尺度", "Geochemical downscaling"],
       ],
       media: [],
       regionalOutputs: {
@@ -266,41 +266,6 @@ window.RESUME = {
             "东天山铜矿高光谱丰度估计与可解释 CNN–SGCN",
             "10.1016/j.asr.2026.07.085"
           ]
-        ],
-        "other": [
-          {
-            "title": [
-              "红岭铜元素两阶段降尺度汇报",
-              "Presentation of two-stage copper downscaling at Hongling"
-            ],
-            "detail": [
-              "陈利于 2026-04-26 在第十届中国人工智能与大数据地球科学学术研讨会上汇报了 ZY1-02D 高光谱与多尺度地球化学融合的红岭铜元素两阶段流程和重建图件。",
-              "On 26 Apr 2026, Li Chen presented the two-stage Hongling copper workflow and reconstruction figures integrating ZY1-02D hyperspectral imagery and multiscale geochemistry at the 10th Chinese Symposium on Artificial Intelligence and Big Data in Geoscience."
-            ],
-            "topic": "elemental-downscaling"
-          },
-          {
-            "title": [
-              "红岭 480 m 重建与 120 m 局部推断",
-              "Hongling 480 m reconstruction and 120 m local inference"
-            ],
-            "detail": [
-              "480 m 重建与 1:5 万化探 IDW 参考格网逐像元对照的 Pearson r 为 0.995、R² 为 0.987、RMSE 为 1.19；该指标只衡量 480 m 背景一致性，120 m 结果仍待独立实测验证。",
-              "Pixelwise comparison of the 480 m reconstruction with the 1:50,000-geochemistry IDW reference reports Pearson r = 0.995, R² = 0.987 and RMSE = 1.19. These values assess 480 m background agreement only; the 120 m result still needs independent measurements."
-            ],
-            "topic": "elemental-downscaling"
-          },
-          {
-            "title": [
-              "跨矿区铜矿化地表足迹试验材料",
-              "Cross-area copper-mineralisation footprint study materials"
-            ],
-            "detail": [
-              "形成共址样本、有向迁移矩阵、少样本试验记录及两个推演区的连续模型得分图。",
-              "Produced co-located samples, directional transfer matrices, few-shot results and continuous model-score maps in two inference areas."
-            ],
-            "topic": "cross-area-orebody-identification"
-          }
         ]
       },
       tone: "copper",

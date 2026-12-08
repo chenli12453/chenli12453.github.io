@@ -75,9 +75,14 @@ window.RESEARCH_DETAILS = {
       {
         title: ["四处铜矿的矿区内定向推演", "Directional prediction within four copper districts"],
         detail: [
-          "这组高光谱案例以矿区一侧已知矿体构建训练样本，在同一矿区的另一侧查看预测响应。将得分阈值分级后，与目标区已有矿体图斑进行图面对照。图斑外响应作为后续核查线索。",
-          "These hyperspectral examples train on mapped orebodies on one side of each district and inspect model responses on the other. Thresholded scores are compared visually with existing target-area polygons. Responses outside the mapped polygons provide leads for follow-up checks.",
+          "这组高光谱案例以矿区一侧已知矿体构建训练样本，在同一矿区的另一侧查看预测响应。将预测得分分级后，与目标区已知矿体图斑和探槽位置对照。图面对照显示，训练区外的部分预测高值区与已知探槽位置吻合。图斑外响应可作为后续核查线索。",
+          "These hyperspectral examples use mapped orebodies on one side of each district for training and inspect model responses on the other side. Classified prediction scores are compared with mapped orebodies and known trenches in the target area. The visual comparison shows that some high-scoring areas outside the training area coincide with known trenches. Responses outside mapped polygons provide leads for follow-up checks.",
         ],
+        figure: {
+          type: "image", src: "assets/east-tianshan-transfer/cases/held-out-trench-comparison.webp", expanded: true,
+          title: ["训练区外预测高值区与已知探槽对照", "High prediction scores and known trenches outside the training area"],
+          caption: ["彩色斑块显示分级后的预测响应，红框和箭头标出局部放大范围。", "Coloured patches show classified prediction responses. Red boxes and arrows identify enlarged areas."],
+        },
         cases: [
           orebodyCase("fuxing", ["哈密福兴铜矿 · 西部 → 东部", "Fuxing, Hami · West → east"],
             ["从西部已知矿体构建训练样本，将东部已知矿体作为图面对照。", "Training uses mapped western orebodies. Mapped eastern orebodies provide the visual reference."],
@@ -316,8 +321,8 @@ window.RESEARCH_DETAILS = {
       {
         title: ["480 m 铜背景对照与 120 m 局部推断", "480 m copper background agreement and 120 m local inference"],
         description: [
-          "红岭试验将 480 m 重建与 1:5 万化探 IDW 参考格网逐像元比较，全区有效像元的 Pearson r 为 0.995、R² 为 0.987、RMSE 为 1.19。这组指标衡量 480 m 格网的一致性。120 m 局部推断可用于筛查异常边界和富集中心，仍需相应尺度的独立实测样点验证。",
-          "In the Hongling experiment, pixelwise comparison with the 480 m IDW reference from 1:50,000 geochemistry gives Pearson r = 0.995, R² = 0.987 and RMSE = 1.19 across all valid pixels. These statistics quantify agreement at 480 m. The 120 m estimates help locate anomaly boundaries and enrichment centres and still require validation with independent samples at a comparable scale.",
+          "红岭试验将 480 m 重建与 1:5 万化探 IDW 参考格网逐像元比较，全区有效像元的 Pearson r 为 0.995、R² 为 0.987、RMSE 为 1.19。这组指标衡量 480 m 格网的一致性。",
+          "In the Hongling experiment, pixelwise comparison with the 480 m IDW reference from 1:50,000 geochemistry gives Pearson r = 0.995, R² = 0.987 and RMSE = 1.19 across all valid pixels. These statistics quantify agreement at 480 m.",
         ],
         media: [
           {
@@ -336,17 +341,10 @@ window.RESEARCH_DETAILS = {
     outputListTitle: ["阶段成果", "Research outputs"],
     outputs: [
       {
-        title: ["ZY1-02D 高光谱与多尺度地球化学数据的融合研究", "Fusion of ZY1-02D hyperspectral imagery and multiscale geochemistry"],
+        title: ["会议报告", "Conference presentation"],
         description: [
-          "陈利于 2026 年 4 月 26 日在第十届中国人工智能与大数据地球科学学术研讨会上汇报红岭铜元素两阶段降尺度流程和重建图件。",
-          "Li Chen presented the two-stage copper downscaling workflow and reconstruction maps for Hongling at the 10th Chinese Symposium on Artificial Intelligence and Big Data in Geoscience on 26 April 2026.",
-        ],
-      },
-      {
-        title: ["实测点与插值辅助回归对照", "Measured-point and interpolation-assisted regression comparisons"],
-        description: [
-          "阶段性比较实测点监督与 IDW 插值辅助样本，测试随机森林和一维卷积回归，并用空间留出及背景对照检查细网格推断。",
-          "Preliminary comparisons assessed measured-point supervision and IDW-assisted samples for random forests and one-dimensional CNN regression, with spatial holdouts and background comparisons to check fine-grid estimates.",
+          "2026 年 4 月 26 日在第十届中国人工智能与大数据地球科学学术研讨会上汇报《ZY1-02D 高光谱与多尺度地球化学数据的融合研究》。",
+          "Presented “Fusion of ZY1-02D Hyperspectral Imagery and Multiscale Geochemistry” at the 10th Chinese Symposium on Artificial Intelligence and Big Data in Geoscience on 26 April 2026.",
         ],
       },
     ],
@@ -530,14 +528,6 @@ window.RESEARCH_DETAILS = {
       wideMedia: true,
       media: [{ type: "image", src: "assets/south-tianshan-minerals/alteration-mineral-candidates.webp", title: ["高光谱矿物提取结果与铁、金矿点叠置", "Hyperspectral mineral candidates overlaid with known iron and gold occurrences"] }],
     }],
-    outputListTitle: ["阶段成果", "Project outputs"],
-    outputs: [{
-      title: ["矿物识别与复核图层", "Mineral identification and review layers"],
-      description: [
-        "已生成矿物候选类别、吸收深度、拟合残差和多景复核图层。局部对照试验还比较了吸收参数、SFF 与分段光谱角匹配，用于核查不同诊断窗口的分类一致性。",
-        "Outputs include candidate classes, absorption depth, fitting residuals and evidence from repeat observations. A local comparison of absorption parameters, SFF and windowed spectral angle mapping also examined agreement between methods across diagnostic windows.",
-      ],
-    }],
   },
   "地面光谱端元库与蚀变矿物提取": {
     id: "ground-spectral-endmembers-and-alteration-mapping",
@@ -557,17 +547,83 @@ window.RESEARCH_DETAILS = {
   "多源信息融合与元素反演": {
     id: "multisource-integration-and-elemental-estimation",
     preview: {
-      summary: ["整理遥感影像、地质图和化探样点，结合地质文本实体识别组织南天山金铜找矿信息。配图展示影像覆盖与已知矿点。", "Organise imagery, geological maps and geochemical observations alongside entity recognition in gold–copper exploration records. The image shows imagery coverage and known occurrences."],
+      summary: ["融合资源系列高光谱影像与两种比例尺的化探数据，反演 Fe₂O₃、Au 等地球化学指标，并用空间图模型筛查异常。", "Fuse ZY hyperspectral imagery and geochemical data at two survey scales to estimate Fe₂O₃, Au and other indicators, and screen anomalies with a spatial graph model."],
       src: "assets/south-tianshan-minerals/zy-hyperspectral-coverage.webp",
       alt: ["南天山资源一号高光谱影像覆盖及已知矿点", "ZY-1 hyperspectral coverage and known occurrences in Southern Tianshan"],
     },
-    overview: ["结合遥感、地质和化探数据研究矿化信息的空间表达，并以地质资料实体识别支撑南天山金铜找矿知识组织。", "Studies spatial mineralisation indicators from remote sensing, geology and geochemistry, alongside entity recognition for organising Southern Tianshan gold–copper exploration knowledge."],
-    methods: [
-      ["整理地质图、样点和遥感格网的空间对应关系，保留来源、尺度及质量记录。", "Align geological maps, sample locations and remote-sensing grids while retaining provenance, scale and quality metadata."],
-      ["开展地质文本实体识别，为矿种、地层、构造和矿化关系建模提供结构化信息。", "Recognise entities in geological records to support structured representation of commodities, strata, structures and mineralisation."],
+    overview: [
+      "在南天山，将资源系列高光谱影像与 1:20 万区域化探和局部 1:5 万实测数据结合，开展 Fe₂O₃、Au 等 18 项地球化学指标的浓度反演和异常筛查。地球化学数据约束区域背景，高光谱提供局部边界与纹理线索。同步从区域地质和金铜矿床文献中抽取实体及关系，形成可查询的找矿知识图谱。",
+      "In Southern Tianshan, ZY hyperspectral imagery is combined with regional 1:200,000 geochemistry and local 1:50,000 measurements to estimate concentrations and screen anomalies for 18 indicators, including Fe₂O₃ and Au. Geochemistry constrains the regional background, and hyperspectral imagery provides local boundary and texture information. Entities and relationships extracted from regional geology and gold–copper deposit literature form searchable exploration knowledge graphs.",
     ],
-    progress: ["在自治区重点研发课题中承担地质资料实体识别。区域元素反演及验证材料待补。", "Responsible for geological-record entity recognition within a Xinjiang key R&D project. Regional elemental estimation and validation materials are to be added."],
-    outputs: [],
+    highlights: [
+      [["资源系列高光谱影像", "ZY hyperspectral imagery"], ["8 景", "8 scenes"]],
+      [["反演的地球化学指标", "Geochemical indicators estimated"], ["18 项", "18 indicators"]],
+      [["金铜地质知识图谱", "Gold and copper knowledge graphs"], ["3 套", "3 graphs"]],
+    ],
+    methods: [
+      {
+        title: ["对齐影像与多尺度化探数据", "Align imagery and geochemistry across scales"],
+        detail: [
+          "将 8 景高光谱影像与两种比例尺的化探资料配准。用覆盖较广的 1:20 万化探插值描述区域背景和主要异常带，用局部 1:5 万实测数据监督浓度反演，并组织同一批样点开展模型对照。",
+          "Register eight hyperspectral scenes with geochemical data at two survey scales. Interpolate the broader 1:200,000 surveys to represent regional background and major anomalies. Use local 1:50,000 measurements to supervise concentration estimation and compare models on the same samples.",
+        ],
+      },
+      {
+        title: ["用 HyperGeoFuse-Net 融合光谱与地化背景", "Fuse spectral features and geochemical background with HyperGeoFuse-Net"],
+        detail: [
+          "高光谱分支提取岩性边界、构造与地表纹理，地球化学分支提取元素背景和区域变化趋势。GeoAdapter 对齐两类特征的尺度，双向跨模态注意力和多尺度上下文模块融合局部细节与区域信息。以粗尺度聚合一致性约束反演结果，并用重叠滑窗加权融合全区预测。",
+          "The hyperspectral branch extracts lithological boundaries, structures and surface texture. The geochemical branch models background concentrations and regional trends. GeoAdapter aligns feature scales, and bidirectional cross-modal attention and multiscale context combine local and regional information. Coarse-scale aggregation consistency constrains estimates, while overlapping windows are combined with weighted blending.",
+        ],
+      },
+      {
+        title: ["用图属性自编码筛查地球化学异常", "Screen geochemical anomalies with a graph attribute autoencoder"],
+        detail: [
+          "将遥感与化探融合格网、实测化探样点作为两类节点。连接相邻格网，并在样点与周边格网间建立双向支撑关系。图自编码器聚合邻域信息并重建节点属性，再以训练区重建误差的经验分位数表示相对异常程度。",
+          "Represent fused imagery–geochemistry grid cells and measured geochemical samples as two node types. Link neighbouring grid cells and connect samples bidirectionally to nearby cells. A graph autoencoder aggregates neighbourhood information and reconstructs node attributes. Empirical training-area reconstruction-error quantiles provide relative anomaly scores.",
+        ],
+        figure: {
+          type: "image", src: "assets/south-tianshan-minerals/graph-autoencoder-anomaly-workflow.webp",
+          title: ["基于空间拓扑与图属性自编码的异常提取流程", "Anomaly screening with spatial topology and graph attribute reconstruction"],
+        },
+      },
+      {
+        title: ["抽取地质实体与关系并构建知识图谱", "Extract geological entities and build knowledge graphs"],
+        detail: [
+          "分别将区域地质资料与金矿床、铜矿床文献配组，用地质知识约束实体关系抽取模型（GKERE）生成实体、属性与关系三元组，去重后导入 Neo4j。另从英文金铜矿床文献构建图谱，用于对照相近矿床类型的地质特征。",
+          "Pair regional geology with gold- and copper-deposit literature in separate corpora. The geological knowledge-constrained entity and relation extraction model (GKERE) produces entity, attribute and relationship triples, which are deduplicated and loaded into Neo4j. A companion graph built from English-language gold and copper deposit studies supports comparison of similar deposit types.",
+        ],
+      },
+    ],
+    findings: [
+      [
+        "同样点对照中，HyperGeoFuse 的 log₁₀ RMSE 低于 XGBoost。Fe₂O₃ 由 0.267 降至 0.150，Au 由 0.102 降至 0.097。精细反演阶段使 18 项指标中的 15 项对数 RMSE 较初步预测降低。",
+        "On matched samples, HyperGeoFuse reduced log₁₀ RMSE relative to XGBoost from 0.267 to 0.150 for Fe₂O₃ and from 0.102 to 0.097 for Au. Refinement lowered log-scale RMSE for 15 of the 18 indicators relative to the initial estimates.",
+      ],
+      [
+        "Fe₂O₃ 相对异常与部分已知铁矿点在空间上对应。金候选区与留出的实测 Au 高值点在本轮试验中的空间重叠为零。",
+        "Relative Fe₂O₃ anomalies correspond spatially to some known iron occurrences. The candidate Au anomalies had zero overlap with the held-out high-Au measurements in this experiment.",
+      ],
+    ],
+    validationTitle: ["元素反演模型对照", "Elemental estimation model comparison"],
+    validation: [{
+      title: ["南天山多元素反演模型对比", "Model comparison across Southern Tianshan geochemical indicators"],
+      wideMedia: true,
+      media: [{
+        type: "image", src: "assets/south-tianshan-minerals/multielement-inversion-model-comparison.webp",
+        title: ["多种反演模型的误差与拟合度", "Estimation errors and goodness of fit across models"],
+        caption: ["图中颜色为标准化 RMSE（RMSE 除以观测均值，以百分比表示），圆点大小表示 R²。", "Colour shows standardised RMSE (RMSE divided by the observed mean, expressed as a percentage). Dot size represents R²."],
+      }],
+    }],
+    outputListTitle: ["知识图谱成果", "Knowledge graph outputs"],
+    outputs: [
+      {
+        title: ["南天山金、铜矿床与英文对照知识图谱", "Southern Tianshan gold and copper graphs and an English-language comparison graph"],
+        description: [
+          "南天山金矿图谱包含 44,632 个实体与属性节点、67,814 条有向关系，铜矿图谱包含 43,706 个节点、65,112 条有向关系。另建有从 50 篇英文论文抽取的金铜矿床知识图谱，供检索和矿床类型对比。",
+          "The Southern Tianshan gold graph contains 44,632 entity and attribute nodes and 67,814 directed relationships. The copper graph contains 43,706 nodes and 65,112 directed relationships. A third graph extracted from 50 English-language studies supports retrieval and comparisons across gold and copper deposit types.",
+        ],
+      },
+    ],
   },
   "岩心矿物识别": {
     id: "baoertu-copper-drill-core-spectroscopy",
@@ -872,7 +928,7 @@ window.RESEARCH_DETAILS = {
           "1:5 万图件提供主要监督，1:25 万图件在局部覆盖及其缓冲区外提供低权重标签，并将区域岩性父类作为软先验。网络用光谱与空间双分支融合高光谱、多光谱和地形特征，每个组合学习 1–3 个谱型原型。区域组合预测采用 10 m 输出网格，前两类得分差用来定位需要复核的区段。",
           "Use the 1:50,000 maps for primary supervision and the 1:250,000 maps for low-weight labels beyond the local coverage and its buffer zone. A coarse geological parent class supplies a soft prior. Spectral and spatial branches fuse hyperspectral, multispectral and terrain features, learning one to three spectral prototypes per assemblage. Regional predictions use a 10 m output grid. The margin between the two highest scores helps locate areas for review.",
         ],
-        figure: { type: "image", src: "assets/east-kunlun/lithology-combination-network.webp", title: ["多尺度地质先验约束的岩性组合识别网络", "Lithological assemblage network with multiscale geological priors"], expanded: true },
+        figure: { type: "image", src: "assets/east-kunlun/multiscale-lithology-workflow.webp", title: ["多尺度地质先验约束的岩性识别技术路线", "Lithology mapping workflow with multiscale geological priors"], expanded: true },
       },
       {
         title: ["组合约束下的单岩性候选提取", "Constituent lithology candidates within assemblages"],
@@ -926,11 +982,10 @@ window.RESEARCH_DETAILS = {
         ],
       },
       {
-        title: ["单岩性首选候选与歧义分布", "First-choice constituent candidates and ambiguity"],
+        title: ["单岩性候选分布", "Distribution of candidate constituent lithologies"],
         wideMedia: true,
         media: [
           { type: "image", src: "assets/east-kunlun/lithology-regional-members-overlay.webp", title: ["东昆仑全区单岩性候选分布与图例", "Regional map and legend of candidate constituent lithologies in Eastern Kunlun"] },
-          { type: "image", src: "assets/east-kunlun/lithology-member-candidates.webp", title: ["单岩性候选、歧义与支持度", "Constituent lithology candidates, ambiguity and supporting evidence"] },
         ],
       },
     ],
@@ -942,8 +997,8 @@ window.RESEARCH_DETAILS = {
         "对比阿克萨依、509 和龙门山的实测岩样光谱，从吸收位置、深度和面积等参数中筛选含锂伟晶岩的短波红外识别线索。",
         "Compare measured spectra from Akesayi, 509 and Longmenshan to identify shortwave infrared features of lithium-bearing pegmatites.",
       ],
-      src: "assets/dahongliutan-spectral/workflow-band-selection.webp",
-      alt: ["含矿与不含矿伟晶岩的光谱曲线及特征波段", "Spectra and diagnostic bands for mineralised and barren pegmatites"],
+      src: "assets/dahongliutan-spectral/spectral-graphical-abstract.webp",
+      alt: ["大红柳滩伟晶岩光谱特征筛选、随机森林识别与 GF-5 高光谱制图", "Spectral feature selection, random-forest identification, and GF-5 hyperspectral mapping of Dahongliutan pegmatites"],
     },
     overview: [
       "以西昆仑大红柳滩的阿克萨依、509 和龙门山三个矿区为对象，比较含锂与不含矿伟晶岩的实测反射光谱。通过薄片鉴定和吸收波形定量分析，筛选具有矿化指示意义的短波红外特征，为卫星高光谱识别提供依据。",
@@ -952,7 +1007,7 @@ window.RESEARCH_DETAILS = {
     highlights: [
       [["光谱库典型岩样", "Representative rocks in the spectral library"], ["140 件", "140 specimens"]],
       [["诊断特征分析", "Diagnostic spectral analysis"], ["49 件伟晶岩", "49 pegmatites"]],
-      [["论文报告的吸收位置差异", "Absorption shift reported in the thesis"], ["约 10 nm", "≈10 nm"]],
+      [["含矿与不含矿伟晶岩在 2200 nm 附近的吸收位置差异", "Difference in absorption position near 2200 nm between mineralised and barren pegmatites"], ["约 10 nm", "≈10 nm"]],
     ],
     sampling: {
       introduction: [
@@ -1009,6 +1064,14 @@ window.RESEARCH_DETAILS = {
         "The Sampling points view shows the 2021 field records. Green points on the geology maps for 509 West and Longmenshan show the July 2022 survey, which collected 108 rock specimens from the two sites.",
       ],
     },
+    workflowOverview: {
+      type: "image", src: "assets/dahongliutan-spectral/spectral-research-workflow.webp",
+      title: ["含矿伟晶岩光谱识别技术路线图", "Workflow for spectral identification of mineralised pegmatites"],
+      caption: [
+        "薄片鉴定提供含矿性标签。光谱预处理后，分别筛选全谱特征波段和提取局部吸收参数，再用随机森林识别，结合 ROC 曲线评价结果。",
+        "Thin-section identification supplies mineralisation labels. After spectral preprocessing, selected full-spectrum bands and local absorption parameters are used for random-forest classification and ROC evaluation.",
+      ],
+    },
     methods: [
       {
         title: ["岩脉采样与薄片标注", "Dike sampling and thin-section labelling"],
@@ -1016,6 +1079,14 @@ window.RESEARCH_DETAILS = {
           "沿垂直岩脉的测线采样，每条岩脉取多个样品，以覆盖粗粒伟晶岩中不均匀的矿物分布。结合手标本和正交偏光下的薄片鉴定区分含矿性。典型含矿样品以长石、石英和锂辉石为主，典型不含矿样品以钾长石、石英和电气石为主。",
           "Collect multiple specimens along traverses perpendicular to the dikes to capture mineral heterogeneity in coarse-grained pegmatites. Classify specimens using hand samples and thin sections under crossed polars. Typical mineralised specimens contain feldspar, quartz and spodumene, while typical barren specimens contain K-feldspar, quartz and tourmaline.",
         ],
+        figure: {
+          type: "image", src: "assets/dahongliutan-spectral/pegmatite-thin-sections.webp", expanded: true,
+          title: ["伟晶岩手标本与矿物标注薄片", "Pegmatite hand specimens and mineral annotations in thin sections"],
+          caption: [
+            "a、b 为贫锂伟晶岩，c、d 为富锂伟晶岩。a、c 为手标本，b、d 为对应薄片显微图。Kfs 为钾长石，Elb 为电气石，Pl 为斜长石，Qtz 为石英，Spd 为锂辉石，Ms 为白云母，Ab 为钠长石。",
+            "Panels a and b show lithium-poor pegmatite, and c and d show lithium-rich pegmatite. Panels a and c are hand specimens, and b and d are thin-section micrographs. Kfs is potassium feldspar, Elb tourmaline, Pl plagioclase, Qtz quartz, Spd spodumene, Ms muscovite, and Ab albite.",
+          ],
+        },
       },
       {
         title: ["室内测谱与预处理", "Laboratory spectroscopy and preprocessing"],
@@ -1023,10 +1094,20 @@ window.RESEARCH_DETAILS = {
           "使用 OreXpress 在室内测量 350–2500 nm 反射光谱，采样间隔 1 nm。每隔 10 件样品用白板定标，同一件样品重复测量后取平均。用 Savitzky–Golay 平滑减弱噪声，以连续统去除凸显吸收形态，以一阶导数分析反射率随波长的变化。",
           "Measure 350–2500 nm reflectance with OreXpress at 1 nm sampling intervals. Calibrate against a white reference every ten specimens and average repeat measurements for each specimen. Use Savitzky–Golay smoothing for noise reduction, continuum removal to emphasise absorption shapes, and first derivatives to analyse changes in reflectance with wavelength.",
         ],
-        figure: {
-          type: "image", src: "assets/dahongliutan-spectral/spectrometer-rocks.webp",
-          title: ["室内光谱测量", "Laboratory spectral measurement"],
-        },
+        figure: [
+          {
+            type: "image", src: "assets/dahongliutan-spectral/reflectance-transformations.webp", expanded: true,
+            title: ["伟晶岩反射光谱的四种变换", "Four transformations of pegmatite reflectance spectra"],
+            caption: [
+              "a 为一阶导数，b 为二阶导数，c 为标准正态变换，d 为连续统去除。色标表示样品锂含量（ppm）。",
+              "Panel a shows the first derivative, b the second derivative, c the standard normal variate transformation, and d continuum removal. The colour scale represents specimen lithium concentration (ppm).",
+            ],
+          },
+          {
+            type: "image", src: "assets/dahongliutan-spectral/spectrometer-rocks.webp",
+            title: ["室内光谱测量", "Laboratory spectral measurement"],
+          },
+        ],
       },
       {
         title: ["局部诊断吸收参数", "Local diagnostic absorption parameters"],
@@ -1077,7 +1158,7 @@ window.RESEARCH_DETAILS = {
       bands: [
         { from: 1408, to: 1413, title: ["约 1413 nm · 半高宽", "Near 1413 nm · Absorption width"], detail: ["多数含矿样品在该区间的吸收半高宽较小。该区间在室内谱线上可定量比较，卫星应用需要考虑大气水汽校正。", "Most mineralised specimens had narrower absorptions in this interval. It is useful in laboratory spectra, while atmospheric water-vapour correction affects satellite application."] },
         { from: 1895, to: 1939, title: ["约 1911 nm · 吸收深度", "Near 1911 nm · Absorption depth"], detail: ["部分含矿样品的吸收更深。该区间对水相关吸收敏感，解释时需结合样面状态，应用于卫星影像时还需考虑大气水汽。", "Some mineralised specimens show deeper absorptions. Interpretation requires attention to sample surface conditions, and satellite use also needs to account for atmospheric water vapour."] },
-        { from: 2195, to: 2210, title: ["约 2200 nm · 吸收位置", "Near 2200 nm · Absorption position"], detail: ["学位论文在单样本吸收位置对比中报告了约 10 nm 的组间差异。该区间与 Al–OH 等矿物光谱响应有关，吸收面积是局部光谱判别的重要参数。", "The doctoral thesis reports a group difference of around 10 nm in its analysis of individual absorption positions. This interval is associated with mineral responses such as Al–OH absorption, and absorption area is an important local discriminant."] },
+        { from: 2195, to: 2210, title: ["约 2200 nm · 吸收位置", "Near 2200 nm · Absorption position"], detail: ["逐件对比样品光谱，含矿与不含矿伟晶岩在 2200 nm 附近的吸收位置相差约 10 nm。该吸收带与 Al–OH 等矿物光谱响应有关，吸收面积可用于区分两类伟晶岩。", "Comparisons of individual specimen spectra show that absorption positions near 2200 nm differ by about 10 nm between mineralised and barren pegmatites. This band is associated with mineral responses such as Al–OH absorption, and absorption area helps distinguish the two groups."] },
         { from: 2335, to: 2375, title: ["约 2350 nm · 辅助波形特征", "Near 2350 nm · Complementary absorption shape"], detail: ["该区间用于比较深度、面积和不对称性等局部波形参数。", "This interval is used to compare local shape parameters, including depth, area and asymmetry."] },
         { from: 2432, to: 2489, title: ["约 2445 nm · 半高宽与对称度", "Near 2445 nm · Width and asymmetry"], detail: ["部分含矿样品表现出较大的吸收半高宽和对称度参数。将该区间与其他诊断特征联合用于含矿性判别。", "Some mineralised specimens show higher width and asymmetry parameters. This interval is considered together with other diagnostic features." ] },
       ],
@@ -1157,8 +1238,8 @@ window.RESEARCH_DETAILS = {
         "结合 GF-5、PRISMA 高光谱影像与岩样化验、化探数据，对照遥感、地球化学及融合路线的岩性识别效果。",
         "Compare lithology mapping from GF-5 and PRISMA imagery, geochemical data and models that combine both sources.",
       ],
-      "src": "assets/pegmatite-identification/fusion-dnm-classification.webp",
-      "alt": ["深度度量学习生成的 509 矿区融合岩性分类图", "Fused lithology classification at 509 using deep metric learning"]
+      "src": "assets/pegmatite-identification/metric-learning-workflow-cover.webp",
+      "alt": ["含矿伟晶岩识别技术路线，涵盖数据预处理、遥感与地球化学融合、超分辨率重建及深度度量识别", "Mineralised pegmatite identification workflow showing preprocessing, remote sensing and geochemistry fusion, super-resolution, and deep metric learning"]
     },
     "overview": [
       "以西昆仑大红柳滩为例，识别含锂伟晶岩脉及其相关岩性。研究结合实测光谱、GF-5 AHSI 与 PRISMA 高光谱影像、岩样化验和水系沉积物地球化学，比较机器学习、卷积网络和深度度量学习在三类数据条件下的制图效果。",
@@ -1268,8 +1349,8 @@ window.RESEARCH_DETAILS = {
           "Map lithology with dual-channel geochemistry at Akesayi"
         ],
         "detail": [
-          "将 1:5 万水系沉积物地化数据组织为多元素栅格。1D CNN 提取元素组成特征，3D–2D CNN 从局部窗口学习元素与空间邻域的关系，DC-CNN 联合两路特征。对三种网络的类别概率取平均形成岩性图，并在识别为伟晶岩脉群的区域叠加元素指标，优选含矿候选区。",
-          "Organise 1:50,000 stream-sediment geochemistry as multielement grids. A 1D CNN learns elemental composition, a 3D–2D CNN learns element–neighbourhood patterns within local windows, and a dual-channel CNN combines both. Averaging class probabilities across the three models yields a lithological map. Apply the element index within mapped dike groups to prioritise candidates."
+          "将 1:5 万水系沉积物地球化学调查数据栅格化，建立按元素组分和空间结构识别岩性的模型。1D CNN 以单像元的多元素含量向量为输入，提取元素组合特征，用于判别岩性的化学指纹。3D–2D CNN 以局部邻域窗口为输入，学习元素间的相关关系及其空间邻接特征，刻画地质体的展布与形态。DC-CNN 融合两路特征，结合元素组分与空间上下文信息。将三种网络输出的岩性类别概率等权平均，生成全区岩性分类图。在识别出的伟晶岩脉群分布区叠加铍、锂、铌、钽等成矿元素指标，优选并圈定含矿远景区。",
+          "Rasterise 1:50,000 stream-sediment geochemical survey data into a multielement dataset. A 1D CNN uses each pixel's vector of elemental concentrations to learn compositional signatures for lithology. A 3D–2D CNN uses local windows to learn inter-element relationships and spatial structure. A dual-channel CNN (DC-CNN) fuses these two feature sets. Average class probabilities from the three networks with equal weights to produce a study-area lithological map. Overlay indicators for Be, Li, Nb and Ta within mapped pegmatite dike groups to prioritise prospective areas."
         ],
         "figure": {
           "type": "image",
@@ -1286,8 +1367,8 @@ window.RESEARCH_DETAILS = {
           "509 fusion · PRISMA spectral calibration and sample alignment"
         ],
         "detail": [
-          "509 矿区答辩试验使用 1:2.5 万化探数据、同点沉积物室内光谱和 PRISMA 影像。按样点位置提取影像像元谱，将室内谱重采样到影像波段，在直接标准化框架内以非负最小二乘（NNLS）拟合校正矩阵，再将矩阵应用于整幅影像。对化探浓度作反距离加权（IDW）插值并与校正影像对齐。",
-          "The 509 defence experiment used 1:25,000 geochemistry, laboratory sediment spectra and PRISMA imagery. Extract image spectra at sample coordinates, resample the laboratory spectra to the image bands, and fit a non-negative least-squares (NNLS) calibration within a direct-standardisation framework. Apply the calibration to the image and align inverse-distance-weighted (IDW) geochemistry with the corrected grid."
+          "在 509 矿区整合 1:2.5 万化探数据、同点位沉积物室内反射光谱与 PRISMA 高光谱影像。按样点位置提取影像像元光谱，将室内光谱重采样至 PRISMA 波段，减小室内与星载观测的波段响应差异。在直接标准化框架下，用配对光谱和非负最小二乘（NNLS）求解校正矩阵，并应用于整幅影像。对化探元素浓度作反距离加权（IDW）插值，再与校正影像配准，形成像元级对应的光谱与地球化学联合数据集，供后续反演和识别使用。",
+          "At 509, combine 1:25,000 geochemical survey data with co-located laboratory sediment reflectance spectra and PRISMA hyperspectral imagery. Extract image spectra at sampling locations and resample the laboratory spectra to the PRISMA bands to reduce differences in spectral response. Fit a direct standardisation matrix to the paired spectra by non-negative least squares (NNLS) and apply it to the full image. Interpolate elemental concentrations by inverse distance weighting (IDW) and align the resulting grids to the corrected image for pixel-level modelling and mapping."
         ],
         "figure": {
           "type": "image",
@@ -1304,8 +1385,8 @@ window.RESEARCH_DETAILS = {
           "509 fusion · 2D CNN–LSTM modelling of elemental layers"
         ],
         "detail": [
-          "分解校正影像的低频背景与高频纹理。将低频光谱和配准后的化探数据用于 2D CNN–LSTM 建模，二维卷积提取局部空间结构，LSTM 建模光谱与元素序列之间的依赖。利用主要及重金属元素与光谱的关联辅助估计 Li、Rb、Ta 等微量元素，再叠加高频空间信息，生成多元素融合图层。",
-          "Separate the low-frequency background and high-frequency texture of the calibrated image. Model the low-frequency spectra and aligned geochemistry with a 2D CNN–LSTM. Convolutions extract local spatial structure and the LSTM models dependencies between spectral and elemental sequences. The relationships between spectra and major or heavy-metal elements help estimate trace elements such as Li, Rb and Ta. Then incorporate high-frequency spatial detail to generate fused elemental layers."
+          "对校正影像做空间频率分解，分离低频背景与高频纹理。将低频光谱和配准后的化探数据输入 2D CNN–LSTM 模型。二维卷积提取局部空间结构，长短期记忆网络（LSTM）学习光谱波段与元素序列之间的依赖关系。利用主要元素及重金属元素与光谱特征的关联，辅助估计 Li、Rb、Ta 等低含量微量元素的空间分布。再叠加高频空间纹理生成多元素融合图层，细化地球化学场的空间表达，并突出潜在异常。",
+          "Decompose the corrected image into a low-frequency background and high-frequency texture. Feed the low-frequency spectra and registered geochemical data into a 2D CNN–LSTM. The 2D CNN extracts local spatial structure, and the LSTM models dependencies between spectral bands and elemental sequences. Associations between spectral features and major or heavy-metal elements help estimate the spatial distributions of trace elements such as Li, Rb and Ta. Reintroduce high-frequency texture to produce fused elemental layers, show finer spatial variation and highlight potential anomalies."
         ],
         "figure": [
           {
@@ -1341,8 +1422,8 @@ window.RESEARCH_DETAILS = {
           "509 fusion · spatial refinement with a deep image prior"
         ],
         "detail": [
-          "以融合图层降采样结果为输入，利用深度图像先验（DIP）网络进行迭代重建，并与最近邻、双三次插值对照。该步骤细化模型图层的空间纹理，细尺度异常可通过加密化探采样进一步核查。",
-          "Reconstruct downsampled fusion layers iteratively with a deep image prior (DIP) and compare them with nearest-neighbour and bicubic interpolation. This step refines spatial texture in the modelled layers. Denser sampling can check the resulting fine-scale anomalies."
+          "以融合图层的降采样结果为输入，采用深度图像先验（DIP）网络迭代重建，无需外部训练样本即可生成更高空间分辨率的图层。以最近邻插值和双三次插值为基准进行对照评价。",
+          "Use a deep image prior (DIP) to reconstruct higher-resolution layers iteratively from the downsampled fused layers without external training samples. Use nearest-neighbour and bicubic interpolation as evaluation baselines."
         ],
         "figure": {
           "type": "image",
@@ -1374,12 +1455,12 @@ window.RESEARCH_DETAILS = {
     ],
     "findings": [
       [
-        "高光谱适合在岩脉出露较好处寻找光谱线索，区域化探的元素组合与空间邻域适合筛选岩脉群。融合数据兼顾元素背景和空间纹理，可辅助描绘出露脉体的边界与走向。",
-        "Hyperspectral imagery helps locate diagnostic signals where dikes are well exposed, while regional geochemical associations and neighbourhoods help screen dike groups. Fused data combine elemental background and spatial texture to help trace exposed dikes."
+        "高光谱影像适合在岩脉出露较好的地段提取光谱线索，区域化探的元素组合与空间邻域结构适合筛选岩脉群。融合图层兼顾元素背景场与空间纹理，可辅助描绘出露脉体的边界与走向。",
+        "Hyperspectral imagery helps identify diagnostic spectral signals where dikes are well exposed. Elemental associations and spatial structure in regional geochemical data help screen for dike groups. Fused layers combine the geochemical background and spatial texture to help trace exposed dike boundaries and trends."
       ],
       [
-        "509 矿区答辩试验中，融合 DNM 的总体岩性分类精度最高，含矿伟晶岩单类 F1 仍为 40.73%。含矿小目标的表现需结合类别 F1、用户精度、生产者精度与野外核查判断。",
-        "In the 509 defence experiment, fusion DNM achieved the highest overall lithological accuracy, with a mineralised-pegmatite F1 score of 40.73%. Small-target performance is assessed with class F1, user's accuracy, producer's accuracy and field checks."
+        "在 509 矿区的三路线对照中，融合 DNM 的总体岩性分类精度最高，含矿伟晶岩的类别 F1 仅为 40.73%，识别含矿小目标仍是主要瓶颈。应结合类别 F1、用户精度、生产者精度和野外核查结果，评价含矿小目标的识别效果。",
+        "Among the three approaches compared at 509, fusion DNM achieved the highest overall lithological accuracy. Its F1 score for mineralised pegmatite was 40.73%, and detecting small mineralised targets remains the main challenge. Assess their detection using class F1, user's accuracy, producer's accuracy and field checks."
       ]
     ],
     "validation": [
@@ -1415,8 +1496,8 @@ window.RESEARCH_DETAILS = {
       },
       {
         "title": [
-          "509 矿区 · 答辩三路线对照与野外复核",
-          "509 · Defence comparison and field checks"
+          "509 矿区 · 三路线对照与野外复核",
+          "509 · Comparison of three approaches and field checks"
         ],
         "description": [
           "高光谱 RF、地化 DC-CNN 和融合 DNM 的岩性分类总体精度分别为 83.55%、95.55% 和 98.10%，含矿伟晶岩类别 F1 分别为 42.86%、42.30% 和 40.73%。在同一融合输入上，Softmax 的总体精度为 95.67%，DNM 的含矿类用户精度和生产者精度分别为 64.55% 和 29.76%。三路线制图结果与野外验证点和已知岩脉分布作了对照。",
@@ -1514,15 +1595,15 @@ window.RESEARCH_DETAILS = {
     id: "west-kunlun-509-pegmatite-mapping",
     preview: {
       summary: [
-        "用 WorldView-3 提取狭窄岩脉，关联 GF-5 和短波红外矿物线索，圈定 4 处Ⅰ级、5 处Ⅱ级远景区，供野外查证。",
-        "Map narrow dikes from WorldView-3, combine GF-5 and shortwave infrared mineral evidence, and delineate four Tier I and five Tier II areas for field checks.",
+        "用 WorldView-3 分割伟晶岩脉，结合精细短波红外影像提取的矿物线索，圈定 4 处Ⅰ级、5 处Ⅱ级远景区，供野外查证。",
+        "Segment pegmatite dikes in WorldView-3 imagery and combine them with mineral evidence from fine-resolution shortwave infrared imagery to delineate four Tier I and five Tier II prospective areas for field checks.",
       ],
-      src: "assets/west-kunlun-509/report-prospective-areas.webp",
-      alt: ["509 矿区地质、遥感综合找矿远景图", "Geology and remote sensing prospectivity map of the 509 mining area"],
+      src: "assets/west-kunlun-509/dike-mapping-workflow-cover.webp",
+      alt: ["509 矿区伟晶岩脉分割、短波红外矿物识别与含矿性评价技术路线", "Workflow for pegmatite dike segmentation, SWIR mineral identification, and mineralisation assessment at 509"],
     },
     overview: [
-      "以西昆仑大红柳滩 509 道班西矿区为例，用 WorldView-3 影像提取狭窄、断续的伟晶岩脉，用 GF-5 AHSI 和 WorldView-3 短波红外影像追踪锂辉石参考光谱的响应。将不同尺度的观测按岩脉及其邻域汇总，结合地质与构造资料确定野外查证的优先地段。",
-      "At the 509 mining area in Dahongliutan, Western Kunlun, WorldView-3 imagery is used to map narrow, discontinuous pegmatite dikes. GF-5 AHSI and WorldView-3 shortwave infrared imagery record responses to spodumene reference spectra. Evidence is compiled for each dike and its surroundings and interpreted alongside geology and structures to prioritise areas for field checks.",
+      "研究区位于西昆仑大红柳滩 509 矿区外围，面积约 375 平方公里。综合 WorldView-3（WV-3）和高分二号（GF-2）高分辨率影像、高分五号（GF-5）高光谱数据、地质图件与采样点资料，开展稀有金属伟晶岩脉的人工解译、样本构建、人工智能提取及光谱与地质综合分析。研究先做区域筛查，再精查重点地段。以人工解译样本为基础开展岩脉空间识别，结合光谱证据辅助判别并迭代核验结果，形成可在区域尺度推广的伟晶岩脉提取流程。",
+      "The study covers about 375 km² around the 509 mining area in Dahongliutan, Western Kunlun. High-resolution WorldView-3 (WV-3) and Gaofen-2 (GF-2) imagery, Gaofen-5 (GF-5) hyperspectral data, geological maps and sampling records support manual interpretation, training-sample construction, AI-based mapping and integrated spectral and geological analysis of rare-metal pegmatite dikes. Regional screening guides detailed work in priority areas. Manually interpreted samples support spatial detection, while spectral evidence and iterative checks help refine the results into a workflow for regional dike mapping.",
     ],
     highlights: [
       [["整理的室内实测光谱", "Laboratory spectra prepared"], ["255 条", "255 spectra"]],
@@ -1533,23 +1614,34 @@ window.RESEARCH_DETAILS = {
       {
         title: ["按三个尺度组织影像与实测光谱", "Prepare imagery and measured spectra at three scales"],
         detail: [
-          "以 WorldView-3 有效影像覆盖为研究范围。GF-5 AHSI 30 m 数据从 330 个波段中保留 282 个有效波段，用于区域矿物响应筛查。WorldView-3 3.7 m 短波红外用于查看脉体邻域光谱，约 0.3 m 全色与锐化可见光–近红外用于定位岩脉边界。将 255 条室内实测谱按传感器响应重采样，生成用于匹配和解混的参考谱。",
-          "The study covers valid WorldView-3 imagery. Quality screening retained 282 of the original 330 GF-5 AHSI bands at 30 m for regional mineral screening. WorldView-3 SWIR at 3.7 m captures local spectral evidence, and panchromatic and pansharpened visible–near infrared imagery on an approximately 0.3 m grid delineates dike boundaries. The 255 laboratory spectra were resampled to the sensor response functions for matching and unmixing.",
+          "以 WorldView-3 有效影像覆盖范围界定研究区，按影像尺度分配识别任务。GF-5 AHSI 30 m 高光谱数据从 330 个波段中筛出 282 个有效波段，用于区域尺度的矿物光谱响应筛查。WorldView-3 3.7 m 短波红外影像用于分析脉体邻域的光谱特征，约 0.3 m 全色影像及锐化后的可见光–近红外影像用于精细定位岩脉边界。将 255 条室内实测光谱按各传感器的光谱响应函数重采样，建立用于光谱匹配与解混的参考谱库。",
+          "Valid WorldView-3 coverage defines the study area. For regional mineral screening, 282 usable bands were selected from the 330 bands of the 30 m GF-5 AHSI imagery. WorldView-3 shortwave infrared imagery at 3.7 m captures spectral characteristics around dikes, and panchromatic and pansharpened visible–near infrared imagery at about 0.3 m delineate dike boundaries. The 255 measured laboratory spectra were resampled using each sensor's spectral response functions to build a reference library for spectral matching and unmixing.",
         ],
       },
       {
-        title: ["识别锂辉石参考光谱响应", "Screen for responses to spodumene reference spectra"],
+        title: ["标准手标本端元与矿物响应对照", "Reference hand-specimen endmembers and mineral responses"],
         detail: [
-          "比较光谱角匹配（SAM）、匹配滤波（MF）、自适应余弦估计（ACE）及光谱特征拟合（SFF），用全约束最小二乘解混（FCLS）估计不同端元组的拟合贡献。对比本地实测谱库与加入文献子端元后的结果，同时检查残差、照度和有效覆盖，保留对端元选择敏感的位置供复核。",
-          "Compare spectral angle mapping (SAM), matched filtering (MF), adaptive cosine estimation (ACE) and spectral feature fitting (SFF). Use fully constrained least squares (FCLS) to estimate the contribution of each endmember group. Compare the local spectral library with a version augmented by literature spectra, and review fit residuals, illumination terms and coverage to flag locations sensitive to endmember choice.",
+          "从公开矿物手标本的二维高光谱扫描中按谱形分区提取子端元。用光谱角匹配（SAM）、匹配滤波（MF）、自适应余弦估计（ACE）和光谱特征拟合（SFF）筛查矿物光谱响应。以 24 条本地参考谱和 1 个照度项为基准，加入 28 条手标本子端元作为竞争参考，用全约束最小二乘（FCLS）比较两套谱库在 GF-5 与 WorldView-3 影像上的锂辉石参考组拟合。加入子端元后，两种影像的相对重建残差中位数均降低，锂辉石参考组的拟合贡献分布也发生变化，可据此标记对端元选择敏感的位置。",
+          "Extract sub-endmembers from public mineral hand-specimen hyperspectral scans by grouping pixels with similar spectral shapes. Screen mineral spectral responses with spectral angle mapping (SAM), matched filtering (MF), adaptive cosine estimation (ACE) and spectral feature fitting (SFF). A baseline of 24 local reference spectra and one illumination term is compared with an expanded library containing 28 additional hand-specimen sub-endmembers as competing references. Fully constrained least squares (FCLS) compares spodumene reference-group fits in GF-5 and WorldView-3. In both images, the expanded library lowers the median relative reconstruction residual and changes the distribution of fitted contributions, highlighting areas sensitive to endmember selection.",
         ],
-        figure: { type: "image", src: "assets/west-kunlun-509/report-spectral-library-comparison.webp", title: ["GF-5 与 WorldView-3 的锂辉石参考组拟合对照", "Spodumene reference-group fits in GF-5 and WorldView-3"] },
+        figure: [
+          {
+            type: "image", src: "assets/west-kunlun-509/standard-hand-specimen-endmembers.webp", expanded: true,
+            title: ["标准手标本的子端元提取结果", "Sub-endmembers extracted from reference hand specimens"],
+            caption: ["图中展示白云母、黑云母、微斜长石和石英四类手标本的扫描影像、谱形分区与提取的子端元曲线。", "The four examples show scan images, spectral-shape regions and extracted sub-endmember curves for muscovite, biotite, microcline and quartz."],
+          },
+          {
+            type: "image", src: "assets/west-kunlun-509/report-spectral-library-comparison.webp",
+            title: ["加入手标本子端元前后的 GF-5 与 WorldView-3 拟合对照", "GF-5 and WorldView-3 fits before and after adding hand-specimen sub-endmembers"],
+            caption: ["分别在每种影像的相同有效覆盖范围内，用统一色标比较锂辉石参考组的拟合贡献。", "For each sensor, the fitted contribution of the spodumene reference group is shown over the same valid footprint and with the same colour scale."],
+          },
+        ],
       },
       {
         title: ["分割岩脉并提取单脉几何", "Segment dikes and measure individual candidates"],
         detail: [
-          "按空间区块划分 161 个影像样本切片，其中训练 95 块、验证 38 块、测试 28 块。以 U-Net 为基线比较 DEM、WorldView-3 SWIR 和 GF-5 辅助信息的作用。将选定的全幅模型响应转为候选面，按岩脉编号关联骨架、中心线、节点与横断面，记录长度和宽度等复核所需的几何量。",
-          "Split 161 image tiles by spatial block into 95 training, 38 validation and 28 test tiles. Use a U-Net baseline to evaluate auxiliary DEM, WorldView-3 SWIR and GF-5 inputs. Convert the selected scene-wide model response into candidate polygons and link each ID to its skeleton, centreline, nodes and cross-sections for geometric review.",
+          "按空间区块将 161 个影像样本切片分成 95 个训练、38 个验证和 28 个测试样本，三组在空间上分开。以 U-Net 为基线，比较加入 DEM、WorldView-3 短波红外和 GF-5 高光谱辅助信息后的岩脉识别精度。将选定模型的全幅响应转为候选面，按岩脉编号关联骨架、中心线、节点与横断面，量测并记录长度、宽度等几何参数，为野外核查提供量化依据。",
+          "Use spatial blocks to separate 161 image tiles into 95 training, 38 validation and 28 test tiles. Use U-Net as the baseline and compare dike identification accuracy after adding DEM, WorldView-3 shortwave infrared and GF-5 hyperspectral inputs. Convert the selected model's scene-wide response into candidate polygons, link each dike ID to its skeleton, centreline, nodes and cross-sections, and record length, width and other measurements for field checks.",
         ],
         figure: [
           { type: "image", src: "assets/west-kunlun-509/report-dike-segmentation-comparison.webp", title: ["陡坡样区的六组岩脉分割对照", "Six dike segmentation experiments in a steep-slope subset"] },
@@ -1565,10 +1657,6 @@ window.RESEARCH_DETAILS = {
         figure: { type: "image", src: "assets/west-kunlun-509/report-regional-evidence.webp", title: ["GF-5 矿物证据、岩脉响应与区域联合指数", "GF-5 mineral evidence, dike response and regional joint index"], expanded: true },
       },
     ],
-    findings: [
-      ["锂辉石参考组的拟合响应受端元库、混合像元和影像条件影响。矿物证据与岩脉几何共同用于排序，候选岩脉的矿物身份及品位待独立样品验证。", "Spodumene reference-group fits depend on the spectral library, mixed pixels and imagery conditions. Spectral and geometric evidence support prioritisation. Mineral identity and grade await validation on independent samples."],
-      ["在固定的历史像元测试集上，完整辅助输入组与原始 U-Net 的 F1 均约为 0.170。全幅候选图达到制图与复核阶段，岩脉边界和检出率仍需独立标注区检验。", "On the fixed historical pixel test set, the full auxiliary-input model and the original U-Net both achieved an F1 of about 0.170. The scene-wide candidate map is ready for review, while dike boundaries and detection rates require evaluation with independently labelled areas."],
-    ],
     validationTitle: ["空间留出检验", "Spatial holdout evaluation"],
     validation: [
       {
@@ -1581,7 +1669,6 @@ window.RESEARCH_DETAILS = {
         media: [{ type: "image", src: "assets/west-kunlun-509/report-spatial-holdout.webp", title: ["不同证据对既有采样记录的折外表现", "Out-of-fold performance by evidence source on existing sampling records"] }],
       },
     ],
-    outputListTitle: ["报告与图件成果", "Technical report and map products"],
     outputs: [
       {
         title: ["509 矿区远景区圈定", "Prospective area delineation at the 509 mining area"],
@@ -1591,20 +1678,6 @@ window.RESEARCH_DETAILS = {
         ],
         wideMedia: true,
         media: [{ type: "image", src: "assets/west-kunlun-509/report-prospective-areas.webp", title: ["509 矿区地质、遥感综合找矿远景图", "Geology and remote sensing prospectivity map of the 509 mining area"] }],
-      },
-      {
-        title: ["候选岩脉对象库与量测图层", "Candidate dike inventory and measurement layers"],
-        description: [
-          "将 61,201 个自动候选对象和 791 个人工参考面与矿物证据关联。详细 GIS 成果包含候选面、主中心线、骨架分段、节点和 243,875 条有效横断面，可按岩脉编号回查。",
-          "Linked mineral evidence to 61,201 automated candidate objects and 791 manually interpreted reference polygons. Detailed GIS products include candidate polygons, main centrelines, skeleton segments, nodes and 243,875 valid cross-section measurement lines, traceable by dike ID.",
-        ],
-      },
-      {
-        title: ["509 矿区多源遥感伟晶岩脉智能识别与含矿性评价技术报告", "Technical report on multisource pegmatite dike mapping and mineralisation assessment at the 509 mining area"],
-        description: [
-          "汇总卫星影像预处理、室内光谱与端元配置、矿物证据栅格、岩脉候选面及其几何量测成果，记录数据质量、模型对照和远景区分级依据。",
-          "Documents imagery preprocessing, laboratory spectra and endmember configurations, mineral evidence rasters, dike candidate polygons and their measurements, along with data quality, model comparisons and the basis for prospect ranking.",
-        ],
       },
     ],
   },
@@ -2118,14 +2191,22 @@ window.RESEARCH_DETAILS = {
           "在路线核验工作台中联动原始描述、规则类别、大模型建议与地图位置，重点检查词义不清、不同证据冲突和位于岩性边界附近的记录。审核者确认或修改标签，再将审核字段合回表格与空间图层，保留各环节的判定依据。",
           "The route review tool links source descriptions, rule-derived labels, model suggestions and map locations. Reviewers focus on ambiguous terms, conflicting evidence and sites near lithological contacts. Confirmed or revised labels are merged back into the table and spatial layers together with the review fields."
         ],
-        "figure": {
-          "type": "image",
-          "src": "assets/traverse-lithology-mapping/review-route-samples-geological-boundaries.png",
-          "title": [
-            "路线样本与地质面边界的空间核验",
-            "Spatial review of route samples against geological boundaries"
-          ]
-        }
+        "figure": [
+          {
+            "type": "image",
+            "src": "assets/traverse-lithology-mapping/geological-record-review-demo.gif",
+            "title": ["地质记录核验系统演示", "Geological record review system demo"],
+            "caption": ["对照路线记录、规则标签和空间预览，人工核验岩性类别、置信度和训练样本标记。", "Compare traverse records, rule-derived labels and their spatial preview to review lithology classes, confidence and training-sample flags."],
+          },
+          {
+            "type": "image",
+            "src": "assets/traverse-lithology-mapping/review-route-samples-geological-boundaries.png",
+            "title": [
+              "路线样本与地质面边界的空间核验",
+              "Spatial review of route samples against geological boundaries"
+            ]
+          }
+        ]
       },
       {
         "title": [
@@ -2217,48 +2298,6 @@ window.RESEARCH_DETAILS = {
     "validation": [
       {
         "title": [
-          "十四类高光谱岩性制图",
-          "14-class hyperspectral lithology mapping"
-        ],
-        "description": [
-          "本轮使用十四类路线标签及 GF-5、地化、航磁特征，从 2513 个有效样本中留出 629 个作内部验证，正确识别 415 个，准确率为 65.98%。下图是该次运行输出的岩性编码快视图。",
-          "This run used the 14-class route labels and GF-5, geochemical and aeromagnetic features. Of 2,513 valid samples, 629 were held out for internal validation. It classified 415 correctly, giving 65.98% accuracy. The quicklook shows the lithology code raster from that run."
-        ],
-        "wideMedia": true,
-        "media": [
-          {
-            "type": "image",
-            "src": "assets/traverse-lithology-mapping/result-ifdnn-lith14-quicklook.png",
-            "title": [
-              "大红柳滩幅十四类岩性预测编码图",
-              "14-class lithology prediction codes for Dahongliutan"
-            ]
-          }
-        ]
-      },
-      {
-        "title": [
-          "大红柳滩 IF-DNN 四类试验",
-          "Four-class IF-DNN run at Dahongliutan"
-        ],
-        "description": [
-          "先期多源运行面向陆相碎屑沉积岩、酸性—中酸性侵入岩、浅变质岩与第四系松散堆积物四类单元。在 2805 个有效样本中分层随机留出 702 个用于内部验证与选择模型轮次，其中 558 个判对，准确率为 79.49%。左图为岩性编码，右图以最大类别概率显示模型置信度。",
-          "The initial multisource run mapped four units: continental clastic sedimentary rocks, felsic to intermediate intrusive rocks, low-grade metamorphic rocks, and unconsolidated Quaternary deposits. It used 2,805 valid samples, holding out 702 by class for internal evaluation and model selection. It classified 558 correctly, for 79.49% accuracy. The left panel shows lithology codes and the right shows maximum class probability."
-        ],
-        "wideMedia": true,
-        "media": [
-          {
-            "type": "image",
-            "src": "assets/traverse-lithology-mapping/result-ifdnn-prediction-and-confidence.webp",
-            "title": [
-              "大红柳滩幅 IF-DNN 岩性预测与置信度",
-              "IF-DNN lithology predictions and confidence across the Dahongliutan sheet"
-            ]
-          }
-        ]
-      },
-      {
-        "title": [
           "随机森林空间外推 · 左侧训练、右侧评价",
           "Random forest spatial extrapolation · Train on the left, evaluate on the right"
         ],
@@ -2303,6 +2342,15 @@ window.RESEARCH_DETAILS = {
         "description": [
           "形成 GRTL/GRTL′ 空间数据、IF-DNN 分类与置信度 GeoTIFF，并保留分类报告、编码对照和地质边界叠加图。",
           "Produced GRTL/GRTL′ spatial layers, IF-DNN classification and confidence GeoTIFFs, class reports, code mappings and geological-boundary overlays."
+        ],
+        "wideMedia": true,
+        "media": [
+          {
+            "type": "image",
+            "src": "assets/traverse-lithology-mapping/lithology-mapping-research-basis.webp",
+            "title": ["研究基础 · 路线样本与多源岩性制图", "Research basis · Traverse samples and multisource lithology mapping"],
+            "caption": ["上行展示野外路线样本、IF-DNN 模型与岩性分类结果。下行展示训练与验证样本、随机森林模型及其分类结果。", "The top row shows field traverse samples, the IF-DNN model and classified lithologies. The bottom row shows training and validation samples, the random forest model and its classification."],
+          }
         ]
       }
     ],
@@ -2330,8 +2378,8 @@ window.RESEARCH_DETAILS = {
       "alt": ["509102 薄片预测结果叠加在单偏光图像上", "Segmentation predictions overlaid on plane-polarised imagery of thin section 509102"]
     },
     "overview": [
-      "面向岩矿薄片的矿物识别与分割，联合单偏光和正交偏光的多视角图像，建立从图像配组、辅助标注到模型预测与可视核查的流程。以西昆仑 509 矿区的 509102 薄片展示实际输入和预测结果。",
-      "This workflow combines multiple views under plane- and cross-polarised light for mineral identification and segmentation, from image grouping and assisted annotation to prediction and visual review. Thin section 509102 from the 509 area in Western Kunlun illustrates the inputs and prediction."
+      "研究以同一显微视域的四联体（FOV Quartet）为基本输入，由 0° 和 90° 方位的单偏光（PPL）与正交偏光（XPL）图像组成。主干网络以矿物像素级分割为目标。薄片鉴定报告用于提取样本级先验并构建检索知识库，偏光模态不齐全的单张围岩图像用于补充外部背景和开展分布外（OOD）测试。后续通过模态消融与知识增强实验，评估分割结果与地质解释的一致性、模型稳健性及易混淆矿物的错分情况。",
+      "The basic input is a field-of-view quartet of plane-polarised (PPL) and cross-polarised (XPL) images at 0° and 90° from the same microscope field. The core network performs pixel-level mineral segmentation. Petrographic reports provide specimen-level priors and inform a retrieval knowledge base. Single views of host-rock sections with incomplete polarisation modalities provide external background and out-of-distribution (OOD) test data. Planned modality ablations and knowledge-augmentation experiments will test geological consistency, robustness and errors between easily confused minerals."
     ],
     "methods": [
       {
@@ -2342,8 +2390,9 @@ window.RESEARCH_DETAILS = {
         ],
         "figure": {
           "type": "image",
-          "src": "assets/thin-section-segmentation/western-kunlun-509102-0-ppl0.jpg",
-          "title": ["509102 同视域原图 · 单偏光 0°", "509102 source image, same field · PPL at 0°"]
+          "src": "assets/thin-section-segmentation/batch-mask-overlay-gallery.webp",
+          "title": ["配组样本的批量分割叠加预览", "Batch segmentation overlays for grouped specimens"],
+          "caption": ["多个样品在 0° 与 90° 单偏光（PPL）图像上的分割叠加结果。", "Segmentation overlays on 0° and 90° plane-polarised images from multiple specimens."]
         }
       },
       {
@@ -2352,11 +2401,18 @@ window.RESEARCH_DETAILS = {
           "在 CVAT 中使用 SAM 辅助勾画矿物区域，结合相同视域下的偏光图像复核边界和标签。项目已有电气石、钠长石等矿物的半自动掩码标注记录。",
           "In CVAT, SAM helps outline mineral regions. Matching polarised-light views support manual review of boundaries and labels. The project includes semi-automatic mask annotations for minerals such as tourmaline and albite."
         ],
-        "figure": {
-          "type": "image",
-          "src": "assets/thin-section-segmentation/western-kunlun-509102-0-xpl0.jpg",
-          "title": ["509102 同视域原图 · 正交偏光 0°", "509102 source image, same field · XPL at 0°"]
-        }
+        "figure": [
+          {
+            "type": "image",
+            "src": "assets/thin-section-segmentation/western-kunlun-509102-0-ppl0.jpg",
+            "title": ["509102 同视域原图 · 单偏光 0°", "509102 source image, same field · PPL at 0°"]
+          },
+          {
+            "type": "image",
+            "src": "assets/thin-section-segmentation/western-kunlun-509102-0-xpl0.jpg",
+            "title": ["509102 同视域原图 · 正交偏光 0°", "509102 source image, same field · XPL at 0°"]
+          }
+        ]
       },
       {
         "title": ["多视角预测与彩色叠加", "Predict from multiple views and overlay the classes"],
@@ -2387,12 +2443,39 @@ window.RESEARCH_DETAILS = {
     ],
     "findings": [
       [
-        "已形成从四视角样品配组、辅助标注到预测图输出的流程，并完成 509102 薄片的定性展示。后续以独立标注薄片检验分类和边界分割精度。",
-        "A workflow is in place from four-view grouping and assisted annotation to prediction overlays. Sample 509102 provides a qualitative example. Independently annotated thin sections will be used to evaluate classification and boundary accuracy."
+        "已完成四联体配组、辅助标注和预测图输出流程，并以 509102 薄片展示像素级分割。训练曲线和矿物特征投影用于检查训练过程与类别间的特征混叠。",
+        "The workflow covers quartet grouping, assisted annotation and prediction overlays, with thin section 509102 as a pixel-level segmentation example. Training curves and mineral feature projections help inspect training behaviour and overlap between classes."
       ]
     ],
-    "validationTitle": ["实际预测示例", "Example prediction"],
+    "validationTitle": ["训练诊断与实际预测", "Training diagnostics and example prediction"],
     "validation": [
+      {
+        "title": ["六类矿物特征的 t-SNE 投影", "t-SNE projection of features for six mineral classes"],
+        "description": [
+          "将 2000 个 256 维特征向量投影到三维空间。颜色对应钾长石、石英、锂辉石、白云母、钠长石和电气石六类标签，用于观察类别聚集与交叠。",
+          "The 3D t-SNE projection displays 2,000 feature vectors of 256 dimensions. Colours identify K-feldspar, quartz, spodumene, muscovite, albite and tourmaline labels, showing where classes cluster or overlap."
+        ],
+        "wideMedia": true,
+        "media": [
+          {
+            "type": "image",
+            "src": "assets/thin-section-segmentation/mineral-embedding-tsne.webp",
+            "title": ["TensorBoard 矿物特征投影", "Mineral feature projection in TensorBoard"]
+          }
+        ]
+      },
+      {
+        "title": ["模型训练曲线", "Model training curves"],
+        "description": ["记录训练准确率、学习率和损失随迭代步数的变化。", "Training accuracy, learning rate and loss across optimisation steps."],
+        "wideMedia": true,
+        "media": [
+          {
+            "type": "image",
+            "src": "assets/thin-section-segmentation/model-training-curves.webp",
+            "title": ["训练准确率、学习率与损失", "Training accuracy, learning rate and loss"]
+          }
+        ]
+      },
       {
         "title": ["509102 薄片的矿物区域分割", "Predicted mineral regions in thin section 509102"],
         "description": [
@@ -2408,16 +2491,16 @@ window.RESEARCH_DETAILS = {
         ]
       }
     ],
-    "outputListTitle": ["阶段成果", "Research outputs"],
+    "outputListTitle": ["工作展望", "Future work"],
     "outputs": [
       {
         "title": [
-          "四视角薄片标注与预测流程",
-          "Four-view annotation and prediction workflow"
+          "报告检索与光学属性提示驱动的矿物分割",
+          "Mineral segmentation with report retrieval and optical-property prompts"
         ],
         "description": [
-          "已整理图像配组任务、半自动标注操作和预测可视化产物，为后续引入岩矿鉴定报告检索、光学属性提示和颗粒邻接分析提供基础。",
-          "Image grouping tasks, semi-automatic annotations and prediction visualisations form the basis for future petrographic-report retrieval, optical-property prompts and grain contact analysis."
+          "针对薄片矿物种类多、光学特征复杂和标注样本有限等问题，拟整合薄片鉴定报告、矿物光学知识与典型显微图像，建立多模态知识库。将单偏光与正交偏光图像中的颜色、解理、干涉色、双晶及区域形态转化为结构化提示，与报告先验和检索结果共同用于像素级分割，支持小样本条件下的矿物识别和丰度估计。通过跨薄片、跨岩性和跨成像条件实验，评价分割精度、矿物丰度估计及分割结果与地质解释的一致性。",
+          "To address diverse mineral types, complex optical characteristics and limited annotations, we plan to combine petrographic reports, mineral optical knowledge and representative photomicrographs in a multimodal knowledge base. Colour, cleavage, interference colours, twinning and region shape in PPL and XPL images will be encoded as structured prompts. The proposed segmentation model will use the prompts, report-derived priors and retrieved knowledge for pixel-level classification and mineral abundance estimation with few labelled specimens. Experiments across thin sections, lithologies and imaging conditions will evaluate segmentation accuracy, abundance estimates and consistency with geological interpretation."
         ]
       }
     ]
@@ -2567,8 +2650,8 @@ window.RESEARCH_DETAILS = {
       {
         "title": ["空间、光谱、地形与区域背景数据", "Spatial, spectral, terrain and regional inputs"],
         "detail": [
-          "数据湖的区域清单覆盖 GF-2 431 景、GF-5B 92 景。GF-2 的 4 m 影像表征线性形态、纹理和边界。GF-5 剔除坏波段后保留 280 个有效波段并提取 44 个光谱与矿物响应特征。DEM 提供高程、坡度和粗糙度，Sentinel-2、Landsat 8/9 和 AlphaEarth 提供区域背景或表征。TESSERA 在该阶段作为预留通道。",
-          "The data-lake catalogue contains 431 GF-2 and 92 GF-5B scenes. The 4 m GF-2 imagery represents dike form, texture and boundaries. Removing bad GF-5 bands leaves 280 bands for deriving 44 spectral and mineral-response features. DEM supplies elevation, slope and roughness. Sentinel-2, Landsat 8/9 and AlphaEarth provide regional context or representations. TESSERA was reserved for later use."
+          "数据湖的区域清单覆盖 GF-2 431 景、GF-5B 92 景。GF-2 的 4 m 影像表征线性形态、纹理和边界。GF-5 剔除坏波段后保留 280 个有效波段并提取 44 个光谱与矿物响应特征。DEM 提供高程、坡度和粗糙度，Sentinel-2 与 Landsat 8/9 提供多光谱背景，AlphaEarth 和 TESSERA 提供地表表征特征。",
+          "The data-lake catalogue contains 431 GF-2 and 92 GF-5B scenes. The 4 m GF-2 imagery represents dike form, texture and boundaries. Removing bad GF-5 bands leaves 280 bands for deriving 44 spectral and mineral-response features. DEM supplies elevation, slope and roughness. Sentinel-2 and Landsat 8/9 provide multispectral context. AlphaEarth and TESSERA provide land-surface embeddings."
         ],
         "figure": { "type": "image", "src": "assets/altay/multisource/data-distribution.webp", "title": ["阿勒泰 GF-2、GF-5B 数据清单分布及标注区", "Altay GF-2 and GF-5B catalogue coverage and labelled areas"], "expanded": true }
       },
@@ -2583,28 +2666,31 @@ window.RESEARCH_DETAILS = {
       {
         "title": ["逐景推理与概率镶嵌", "Scene prediction and probability mosaicking"],
         "detail": [
-          "保存逐景概率及已有标签的叠加快视图，便于复核岩脉线位和背景响应。V4 镶嵌汇总 14 景逐景预测，在 4 m 网格上对重叠有效范围取最大概率。乌增萨依局部图保留镶嵌结果的无预测区，并叠加已有解译岩脉。",
-          "Per-scene estimates and label overlays help review dike alignment and background response. The V4 mosaic uses 14 scene predictions at 4 m, taking the maximum score where valid outputs overlap. The Wuzengsayi detail shows missing prediction areas together with interpreted dike outlines."
+          "保存逐景概率及已有标签的叠加快视图，便于复核岩脉线位和背景响应。V4 镶嵌汇总 14 景逐景预测，在 4 m 网格上对重叠有效范围取最大概率。",
+          "Per-scene estimates and label overlays help review dike alignment and background response. The V4 mosaic uses 14 scene predictions at 4 m, taking the maximum score where valid outputs overlap."
         ]
       }
     ],
     "findings": [[
-      "分景与镶嵌结果可辅助筛查伟晶岩脉，优先复核预测与解译线一致或差异明显的位置。含矿性需要结合校正后的矿物诊断信息与样品鉴定，模型的区域泛化需要独立地段核查。",
-      "Scene maps and the mosaic support pegmatite-dike screening. Both agreements and differences with interpreted outlines can guide review. Mineralisation requires diagnostic mineral evidence and specimens, and regional transfer performance requires independent area checks."
+      "建立了多源遥感伟晶岩脉智能提取方法。融合 GF-2 空间纹理、GF-5 高光谱矿物诊断特征、Sentinel-2 与 Landsat 8/9 多光谱信息、DEM 地形因子，以及 AlphaEarth 和 TESSERA 地表表征，形成空间、光谱、地形和语义特征。以伟晶岩脉矢量标签训练分割模型，自动生成岩脉概率图并叠加解译标签进行核查。结果对照显示，多源融合有助于保持细长脉体的识别连续性，并减少裸岩、道路、阴影、植被和水体等背景的误提取。",
+      "The multisource dike extraction method combines GF-2 spatial texture, GF-5 diagnostic mineral spectral features, Sentinel-2 and Landsat 8/9 multispectral information, DEM terrain variables, and AlphaEarth and TESSERA land-surface representations. Vector dike labels supervise the segmentation model, which generates probability maps for comparison with interpreted outlines. Visual comparisons indicate that the fusion helps trace narrow dikes more continuously and reduces false detections over bare rock, roads, shadows, vegetation and water."
     ]],
-    "outputListTitle": ["阶段性制图成果", "Interim mapping outputs"],
+    "outputListTitle": ["岩脉提取结果", "Dike extraction results"],
     "outputs": [
+      {
+        "title": ["区域提取与局部对照", "Regional extraction and local comparisons"],
+        "wideMedia": true,
+        "media": [
+          { "type": "image", "src": "assets/altay/multisource/dike-extraction-regional-overlay.webp", "title": ["区域岩脉提取叠加图", "Regional dike extraction overlay"] },
+          { "type": "image", "src": "assets/altay/multisource/dike-extraction-linear-detail.webp", "title": ["局部岩脉响应与线状标注对照", "Local dike response and linear annotation"] },
+          { "type": "image", "src": "assets/altay/multisource/dike-extraction-boundary-detail.webp", "title": ["局部预测区域与边界对照", "Local prediction and outline comparison"] }
+        ]
+      },
       {
         "title": ["V3 单景影像、标签与预测叠加", "V3 scene imagery, labels and prediction overlay"],
         "description": ["以覆盖乌增萨依一带的 GF-2 影像为例，左图是影像与岩脉标签，右图叠加模型预测。", "A GF-2 scene covering Wuzengsayi shows imagery and dike labels on the left, with model estimates overlaid on the right."],
         "wideMedia": true,
         "media": [{ "type": "image", "src": "assets/altay/multisource/wuzengsayi-v3-quicklook.webp", "title": ["乌增萨依附近 V3 逐景快视图", "V3 quicklook for a scene near Wuzengsayi"] }]
-      },
-      {
-        "title": ["乌增萨依 V4 局部概率与已知岩脉对照", "V4 scores and mapped dikes in Wuzengsayi"],
-        "description": ["取数据湖 4 m 概率镶嵌的乌增萨依窗口，与 1:1 万伟晶岩矢量叠加，供图件核查。", "The Wuzengsayi window from the 4 m probability mosaic is overlaid with 1:10,000 pegmatite outlines for map review."],
-        "wideMedia": true,
-        "media": [{ "type": "image", "src": "assets/altay/multisource/wuzengsayi-v4-prediction.webp", "title": ["乌增萨依 V4 概率镶嵌局部及岩脉边界", "Wuzengsayi V4 mosaic detail and interpreted dike outlines"] }]
       }
     ]
   },

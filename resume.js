@@ -254,6 +254,14 @@ function samplingLocation(sampling) {
   return section;
 }
 
+function workflowFigure(media) {
+  const figure = element("details", "workflow-figure");
+  figure.open = Boolean(media.expanded);
+  const label = language === "en" ? `Figure — ${text(media.title)}` : `图解 · ${text(media.title)}`;
+  figure.append(element("summary", "", label), fileCard(media));
+  return figure;
+}
+
 function methodStep(step) {
   if (Array.isArray(step)) return element("li", "", step);
   const item = element("li");
@@ -262,13 +270,7 @@ function methodStep(step) {
     item.append(absorptionAnimation(window.DAHONGLIUTAN_ABSORPTION));
   }
   const figures = Array.isArray(step.figure) ? step.figure : [step.figure].filter(Boolean);
-  for (const media of figures) {
-    const figure = element("details", "workflow-figure");
-    figure.open = Boolean(media.expanded);
-    const label = language === "en" ? `Figure — ${text(media.title)}` : `图解 · ${text(media.title)}`;
-    figure.append(element("summary", "", label), fileCard(media));
-    item.append(figure);
-  }
+  item.append(...figures.map(workflowFigure));
   for (const study of step.cases || []) {
     const figure = element("details", "workflow-figure workflow-case");
     figure.open = study.expanded;
@@ -464,6 +466,7 @@ function renderDetail(project, topic) {
     const methods = detailSection(structured ? ["研究过程", "Research workflow"] : ["研究方法", "Research methods"]);
     const steps = element(structured ? "ol" : "ul", structured ? "detail-steps workflow-steps" : "detail-steps");
     steps.append(...topic.methods.map(methodStep));
+    if (topic.workflowOverview) methods.append(workflowFigure(topic.workflowOverview));
     methods.append(steps);
     detail.append(methods);
   }

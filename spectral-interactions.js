@@ -214,7 +214,7 @@ function pcaAugmentationDemo(data, source) {
   const heading = element("div", "pca-heading");
   heading.append(element("h4", "", data.illustrative ? ["PCA 数据增强示意", "PCA augmentation schematic"]
     : ["PCA 训练样本增强", "PCA training-sample augmentation"]));
-  if (source) heading.append(link(["查看答辩原图", "View the defence figure"], source, "case-paper"));
+  if (source) heading.append(link(["查看原图", "View original figure"], source, "case-paper"));
   section.append(heading);
   const demos = [
     { title: ["原始样本", "Original samples"], detail: ["把两类训练样本投影到前三个主成分，实心点保留原有类别。", "Project the two training classes onto their first three principal components. Solid points retain the original class labels."] },
